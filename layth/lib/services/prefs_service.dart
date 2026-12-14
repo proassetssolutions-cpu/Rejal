@@ -29,6 +29,16 @@ class PrefsService {
   static Future<void> setAdDismissed(String value) =>
       _p.setString('ad_dismissed', value);
 
+  // ---------- مسودة إعلان المالك ----------
+  static String get adDraftText => _p.getString('ad_draft_t') ?? '';
+
+  static String get adDraftImage => _p.getString('ad_draft_i') ?? '';
+
+  static Future<void> saveAdDraft(String text, String image) async {
+    await _p.setString('ad_draft_t', text);
+    await _p.setString('ad_draft_i', image);
+  }
+
   // ---------- اللغة ----------
   static Future<void> setLanguage(String value) async {
     language.value = value;

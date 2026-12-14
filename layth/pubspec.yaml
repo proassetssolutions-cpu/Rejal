@@ -1,7 +1,7 @@
 name: layth_app
 description: تطبيق صوت الليث — زوامل المنشد عيسى الليث كاملة وبدون إنترنت.
 publish_to: 'none'
-version: 3.4.3+8
+version: 3.4.4+9
 
 environment:
   sdk: '>=3.2.0 <4.0.0'

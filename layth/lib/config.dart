@@ -1,7 +1,7 @@
 /// ثوابت التطبيق — عدّلها من هنا.
 class AppConfig {
   static const appName = 'صوت الليث';
-  static const appVersion = 'v3.4.3';
+  static const appVersion = 'v3.4.4';
 
   /// الإعداد والتطوير
   static const credits = 'إعداد وتطوير صادق الظاهري';

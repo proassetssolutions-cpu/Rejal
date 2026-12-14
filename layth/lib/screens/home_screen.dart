@@ -154,8 +154,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// نافذة المالك: تأليف الإعلان (نص + صورة) ونشره للجميع.
   void _showOwnerSheet() {
     final ad = SyncService.ownerAd.value ?? const <String, String>{};
-    final textCtrl = TextEditingController(text: ad['t'] ?? '');
-    final imgCtrl = TextEditingController(text: ad['i'] ?? '');
+    // المحفوظ (مسودة) أولاً، وإلا thì نص الإعلان الحالي.
+    final draftT = PrefsService.adDraftText;
+    final draftI = PrefsService.adDraftImage;
+    final textCtrl = TextEditingController(
+        text: draftT.isNotEmpty ? draftT : (ad['t'] ?? ''));
+    final imgCtrl = TextEditingController(
+        text: draftI.isNotEmpty ? draftI : (ad['i'] ?? ''));
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -235,6 +240,38 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ),
               const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.save, size: 18),
+                  label: const Text(
+                    'حفظ المسودة',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  onPressed: () async {
+                    await PrefsService.saveAdDraft(
+                      textCtrl.text.trim(),
+                      imgCtrl.text.trim(),
+                    );
+                    if (ctx.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('محفوظ ✓ تبقى مسودتك عندك حتى تنشرها'),
+                        ),
+                      );
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
