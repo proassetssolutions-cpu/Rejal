@@ -1,7 +1,7 @@
 /// ثوابت التطبيق — عدّلها من هنا لربط التطبيق بحساباتك الفعلية.
 class AppConfig {
   static const appName = 'رِبِّيُّونَ';
-  static const appVersion = 'v3.3.0';
+  static const appVersion = 'v3.3.1';
   static const developerName = 'محمد صديق المنشاوي';
 
   /// الإعداد والتطوير

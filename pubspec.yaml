@@ -1,7 +1,7 @@
 name: quran_app
 description: تطبيق القرآن الكريم — الاستماع لتلاوات الشيخ محمد صديق المنشاوي.
 publish_to: 'none'
-version: 3.3.0+3
+version: 3.3.1+4
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -13,10 +13,11 @@ dependencies:
     sdk: flutter
   just_audio: ^0.10.0
   shared_preferences: ^2.3.3
-  path_provider: ^2.1.5
-  http: ^1.2.2
+  path_provider: ^2.1.6
+  http: ^1.7.0
   url_launcher: ^6.3.1
-  share_plus: ^11.0.0
+  share_plus: ^13.0.0
+  file_picker: ^13.0.0
 
 dev_dependencies:
   flutter_test:
