@@ -6,6 +6,7 @@ import '../services/player_service.dart';
 import '../services/prefs_service.dart';
 import '../theme/app_theme.dart';
 import '../utils.dart';
+import 'mushaf_screen.dart';
 import 'player_screen.dart';
 
 /// فهرس السور الـ١١٤ مع بحث وتشغيل وتحميل ومفضلة
@@ -174,6 +175,16 @@ class _SurahTile extends StatelessWidget {
                 _DownloadButton(number: surah.number),
                 const SizedBox(width: 4),
                 _FavoriteButton(number: surah.number),
+                IconButton(
+                  tooltip: 'المصحف',
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => MushafScreen(surahNumber: surah.number),
+                    ),
+                  ),
+                  icon: const Icon(Icons.menu_book,
+                      color: AppColors.subtitle, size: 25),
+                ),
                 const Icon(
                   Icons.chevron_left,
                   color: AppColors.subtitle,

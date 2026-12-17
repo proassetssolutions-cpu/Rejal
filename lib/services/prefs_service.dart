@@ -47,6 +47,33 @@ class PrefsService {
     await _p.setInt('last_pos', posMs);
   }
 
+  // ---------- أدعية تضيفها من الجهاز ----------
+  static List<Map<String, String>> get customDuas {
+    final raw = _p.getStringList('custom_duas') ?? const <String>[];
+    return raw.map((e) {
+      final i = e.indexOf('|');
+      if (i < 0) return {'t': e, 'x': ''};
+      return {
+        't': e.substring(0, i),
+        'x': e.substring(i + 1),
+      };
+    }).toList();
+  }
+
+  static Future<void> addCustomDua(String title, String text) async {
+    final list = _p.getStringList('custom_duas') ?? <String>[];
+    list.add('$title|$text');
+    await _p.setStringList('custom_duas', list);
+  }
+
+  static Future<void> removeCustomDua(int index) async {
+    final list = _p.getStringList('custom_duas') ?? <String>[];
+    if (index >= 0 && index < list.length) {
+      list.removeAt(index);
+      await _p.setStringList('custom_duas', list);
+    }
+  }
+
   // ---------- اللغة ----------
   static Future<void> setLanguage(String value) async {
     language.value = value;

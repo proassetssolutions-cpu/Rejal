@@ -6,6 +6,7 @@ import '../services/player_service.dart';
 import '../services/prefs_service.dart';
 import '../theme/app_theme.dart';
 import '../utils.dart';
+import 'mushaf_screen.dart';
 
 /// شاشة التشغيل الكاملة: تحكّم بالسورة الحالية + تقدّم + تحميل + مفضلة
 class PlayerScreen extends StatefulWidget {
@@ -18,6 +19,76 @@ class PlayerScreen extends StatefulWidget {
 class _PlayerScreenState extends State<PlayerScreen> {
   Duration? _seekPreview;
 
+  void _openSleepSheet(BuildContext context, PlayerService player) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.cardSoft,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Text(
+              'مؤقّت الإيقاف',
+              style: AppText.rowTitle.copyWith(fontSize: 18),
+            ),
+            if (player.sleepActive)
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 2),
+                child: Text(
+                  player.stopAtSleepEnd
+                      ? 'سيتوقف عند نهاية السورة الحالية'
+                      : 'سيتوقف خلال ${_fmtSleep(player.sleepRemaining)}',
+                  style: AppText.small.copyWith(color: AppColors.terracotta),
+                ),
+              ),
+            const SizedBox(height: 4),
+            for (final m in const [15, 30, 45, 60])
+              ListTile(
+                leading:
+                    const Icon(Icons.schedule, color: AppColors.greenDark),
+                title: Text('$m دقيقة', textAlign: TextAlign.right),
+                onTap: () {
+                  player.setSleepMinutes(m);
+                  Navigator.of(ctx).pop();
+                },
+              ),
+            ListTile(
+              leading:
+                  const Icon(Icons.music_off, color: AppColors.greenDark),
+              title: const Text('عند نهاية السورة',
+                  textAlign: TextAlign.right),
+              onTap: () {
+                player.setSleepAtSurahEnd(true);
+                Navigator.of(ctx).pop();
+              },
+            ),
+            if (player.sleepActive)
+              ListTile(
+                leading: const Icon(Icons.close, color: AppColors.terracotta),
+                title: const Text('إلغاء المؤقّت', textAlign: TextAlign.right),
+                onTap: () {
+                  player.cancelSleep();
+                  Navigator.of(ctx).pop();
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _fmtSleep(Duration? d) {
+    if (d == null) return '';
+    final m = d.inMinutes;
+    if (m < 1) return 'أقل من دقيقة';
+    return '$m دقيقة';
+  }
+
   @override
   Widget build(BuildContext context) {
     final player = PlayerService.instance;
@@ -26,6 +97,38 @@ class _PlayerScreenState extends State<PlayerScreen> {
       appBar: AppBar(
         title: const Text('التشغيل الآن'),
         actions: [
+          ListenableBuilder(
+            listenable: player,
+            builder: (context, _) {
+              final active = player.sleepActive;
+              return IconButton(
+                tooltip: 'مؤقّت الإيقاف',
+                onPressed: () => _openSleepSheet(context, player),
+                icon: Icon(
+                  active ? Icons.timer : Icons.timer_outlined,
+                  color: active ? AppColors.terracotta : AppColors.title,
+                  size: 26,
+                ),
+              );
+            },
+          ),
+          ListenableBuilder(
+            listenable: player,
+            builder: (context, _) {
+              final number = player.surah;
+              if (number == null) return const SizedBox.shrink();
+              return IconButton(
+                tooltip: 'المصحف — متابعة التلاوة',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => MushafScreen(surahNumber: number),
+                  ),
+                ),
+                icon: const Icon(Icons.menu_book,
+                    color: AppColors.title, size: 25),
+              );
+            },
+          ),
           ListenableBuilder(
             listenable: player,
             builder: (context, _) {
